@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#17112c">
+    <title>Lucky Notes — your little song garden</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Lucky Notes home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <path d="m10 17-4-9c-1-3 1-5 4-3l9 7a20 20 0 0 1 11 0l9-7c3-2 5 0 4 3l-4 9c4 5 5 10 2 16-3 7-9 11-17 11S10 40 7 33c-3-6-1-12 3-16Z" fill="#f7efff" stroke="#d8c5ff" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M13 22h.1m21 0h.1" stroke="#39264e" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="m22 28 2-1 2 1-2 2z" fill="#f3a8c9"/>
+              <path d="M18 32c2 3 8 3 11 0" fill="none" stroke="#694e77" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="14" cy="29" r="2" fill="#ffc4dc" opacity=".85"/><circle cx="34" cy="29" r="2" fill="#ffc4dc" opacity=".85"/>
+              <path d="m37 9 1.2 2.5 2.8.4-2 2-.5 2.8-2.5-1.3-2.5 1.3.5-2.8-2-2 2.8-.4z" fill="#a9f5c3" stroke="#fff" stroke-width=".7"/>
+            </svg>
+          </span>
+          <span>lucky<span class="brand-light">notes</span></span>
+        </a>
+        <div class="cloud-status">
+          <span class="online-dot" id="cloud-indicator"></span>
+          <span id="cloud-label">Saved in this browser</span>
+          <button class="account-button" id="account-button" type="button">Set up cloud sync</button>
+        </div>
+        <button class="button record-button" id="record-button" type="button"><span aria-hidden="true">●</span> Record</button>
+      </header>
+
+      <section class="welcome glass-panel" aria-labelledby="welcome-title">
+        <div class="welcome-copy">
+          <p class="eyebrow"><span class="eyebrow-sparkle">✦</span> A little place for your music</p>
+          <h1 id="welcome-title">Every song has<br>a place to <em>grow.</em></h1>
+          <p class="welcome-description">Keep the songs you sing and the ones you love, all together in your own little garden.</p>
+          <button class="button button-primary" id="add-song-button" type="button">
+            <span aria-hidden="true">＋</span> Add your first song
+          </button>
+        </div>
+        <div class="clover-art" aria-hidden="true">
+          <svg viewBox="0 0 280 280" role="presentation">
+            <defs>
+              <linearGradient id="cloverFill" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#e3ffe9" stop-opacity=".92"/>
+                <stop offset=".42" stop-color="#77eaa6" stop-opacity=".76"/>
+                <stop offset="1" stop-color="#8d6bda" stop-opacity=".68"/>
+              </linearGradient>
+              <linearGradient id="cloverEdge" x1="0" y1="0" x2="1" y2="1">
+                <stop stop-color="#fff" stop-opacity=".95"/>
+                <stop offset="1" stop-color="#bbffdc" stop-opacity=".24"/>
+              </linearGradient>
+              <filter id="cloverGlow" x="-60%" y="-60%" width="220%" height="220%">
+                <feGaussianBlur stdDeviation="9" result="blur"/>
+                <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+              </filter>
+            </defs>
+            <g class="clover-glow" filter="url(#cloverGlow)" opacity=".5" fill="#88f4b4">
+              <circle cx="140" cy="85" r="43"/><circle cx="195" cy="140" r="43"/>
+              <circle cx="140" cy="195" r="43"/><circle cx="85" cy="140" r="43"/>
+            </g>
+            <g fill="url(#cloverFill)" stroke="url(#cloverEdge)" stroke-width="2">
+              <path d="M140 146C119 129 91 110 91 83c0-25 30-38 49-15 19-23 49-10 49 15 0 27-28 46-49 63Z"/>
+              <path d="M134 140C117 119 98 91 125 70c25-20 53 1 39 28 29-9 46 21 28 44-19 23-45 16-58-2Z" transform="rotate(90 140 140)"/>
+              <path d="M140 134c21 17 49 36 49 63 0 25-30 38-49 15-19 23-49 10-49-15 0-27 28-46 49-63Z"/>
+              <path d="M146 140c17 21 36 49 9 70-25 20-53-1-39-28-29 9-46-21-28-44 19-23 45-16 58 2Z" transform="rotate(90 140 140)"/>
+            </g>
+            <path d="M140 151c-1 42-17 77-48 105" fill="none" stroke="#baffd5" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+            <path d="m106 107 13-19 15 6M169 166l-10 21 16 9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".78"/>
+            <path d="m218 54 3 9 9 3-9 3-3 9-3-9-9-3 9-3zM63 205l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#fff" opacity=".9"/>
+          </svg>
+        </div>
+        <div class="welcome-orbit orbit-one" aria-hidden="true"></div>
+        <div class="welcome-orbit orbit-two" aria-hidden="true"></div>
+      </section>
+
+      <section class="library-section" aria-label="Your music library">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR LITTLE COLLECTION</p>
+            <h2>Song garden <span class="count-pill" id="song-count">0 songs</span></h2>
+          </div>
+          <button class="button button-glass" id="add-song-secondary" type="button"><span aria-hidden="true">＋</span> Add a song</button>
+        </div>
+
+        <div class="library-layout">
+          <aside class="folder-panel glass-panel" aria-label="Song folders">
+            <div class="folder-heading">
+              <h3>Your folders</h3>
+              <span class="folder-limit" id="folder-count">0 / 6</span>
+            </div>
+            <button class="folder-link is-active" data-folder-filter="all" type="button">
+              <span class="folder-icon all-icon" aria-hidden="true">✧</span>
+              <span>All songs</span>
+              <span class="folder-song-count" id="all-count">0</span>
+            </button>
+            <div class="folder-list" id="folder-list"></div>
+            <button class="new-folder-button" id="new-folder-button" type="button">
+              <span aria-hidden="true">＋</span> Create a folder
+            </button>
+            <p class="folder-hint">Up to 6 little collections</p>
+          </aside>
+
+          <div class="songs-panel glass-panel">
+            <div class="songs-toolbar">
+              <div class="active-collection">
+                <span class="collection-icon" aria-hidden="true">♬</span>
+                <div>
+                  <h3 id="collection-title">All songs</h3>
+                  <p id="collection-subtitle">A home for every melody</p>
+                </div>
+              </div>
+              <label class="search-box">
+                <span aria-hidden="true">⌕</span>
+                <input id="song-search" type="search" placeholder="Find a song..." aria-label="Find a song">
+              </label>
+            </div>
+
+            <div class="song-list" id="song-list" aria-live="polite"></div>
+            <div class="empty-state" id="empty-state">
+              <div class="empty-flower" aria-hidden="true">✿</div>
+              <h3>Your garden is waiting</h3>
+              <p>Add an audio recording to begin collecting your favorite songs.</p>
+              <button class="button button-primary" id="empty-add-button" type="button">＋ Add a song</button>
+            </div>
+            <div class="no-results" id="no-results" hidden>No songs match that search.</div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer-note"><span aria-hidden="true">♡</span> Made for melodies that matter <span class="footer-dot">·</span> <span id="persistence-note">Saved only in this browser until cloud sync is connected</span></footer>
+    </main>
+
+    <dialog class="glass-dialog" id="song-dialog">
+      <form id="song-form" class="dialog-content">
+        <button class="dialog-close" type="button" data-close-dialog aria-label="Close">×</button>
+        <p class="eyebrow">A NEW MELODY</p>
+        <h2>Add a song</h2>
+        <p class="dialog-description">Choose one song or select several audio and MP4 files to add them together.</p>
+        <label class="field-label" id="song-title-label" for="song-title">Song name</label>
+        <input class="text-field" id="song-title" name="title" maxlength="80" required placeholder="The name you want to remember it by">
+        <p class="dialog-description batch-name-hint" id="batch-name-hint" hidden>Each song will use its file name. Choose a cover to apply it to all selected songs.</p>
+        <label class="field-label" for="song-file">Audio or MP4 files</label>
+        <label class="file-picker" for="song-file">
+          <span class="upload-symbol" aria-hidden="true">↑</span>
+          <span id="file-name">Choose audio or MP4 files</span>
+          <span class="file-browse">Browse</span>
+        </label>
+        <input class="visually-hidden" id="song-file" name="audio" type="file" accept="audio/*,video/mp4,.mp3,.mp4" multiple required>
+        <label class="field-label" for="song-folder">Add to folder <span class="optional-label">optional</span></label>
+        <select class="text-field" id="song-folder" name="folder">
+          <option value="">No folder</option>
+        </select>
+        <label class="field-label" for="song-cover">Cover photo <span class="optional-label">optional</span></label>
+        <label class="file-picker" for="song-cover">
+          <span class="upload-symbol" aria-hidden="true">✧</span>
+          <span id="song-cover-name">Use your garden cover</span>
+          <span class="file-browse">Browse</span>
+        </label>
+        <input class="visually-hidden" id="song-cover" type="file" accept="image/*">
+        <div class="crop-editor" id="song-crop-editor" hidden>
+          <svg class="heart-crop-preview" id="song-crop-preview" viewBox="0 0 100 100" role="img" aria-label="Heart-shaped song cover crop">
+            <svg id="song-crop-window" x="0" y="0" width="100" height="100" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <image id="song-crop-image" x="0" y="0" width="100" height="100" preserveAspectRatio="none" clip-path="url(#heart-photo-clip)"/>
+            </svg>
+            <path class="heart-crop-outline" d="M50 92C41 85 8 63 8 37 8 18 20 8 35 9c7 0 12 4 15 11 3-7 8-11 15-11 15-1 27 9 27 28 0 26-33 48-42 55Z"/>
+          </svg>
+          <div class="crop-controls">
+            <label for="song-crop-zoom">Zoom <input id="song-crop-zoom" type="range" min="1" max="3" step=".05" value="1"></label>
+            <label for="song-crop-x">Horizontal <input id="song-crop-x" type="range" min="0" max="100" value="50"></label>
+            <label for="song-crop-y">Vertical <input id="song-crop-y" type="range" min="0" max="100" value="50"></label>
+          </div>
+        </div>
+        <select class="text-field cover-scope" id="new-cover-scope" aria-label="Apply cover photo">
+          <option value="song">Photo for this song only</option>
+          <option value="all">Photo for all songs and future songs</option>
+        </select>
+        <p class="form-error" id="song-error" role="alert" hidden></p>
+        <button class="button button-primary dialog-submit" id="song-submit" type="submit"><span id="song-submit-label">Save to my garden</span> <span aria-hidden="true">✧</span></button>
+      </form>
+    </dialog>
+    <dialog class="glass-dialog compact-dialog" id="edit-dialog">
+      <form id="edit-form" class="dialog-content">
+        <button class="dialog-close" type="button" data-close-dialog aria-label="Close">×</button>
+        <p class="eyebrow">TEND TO YOUR SONG</p>
+        <h2>Edit song</h2>
+        <label class="field-label" for="edit-title">Song name</label>
+        <input class="text-field" id="edit-title" maxlength="80" required>
+        <label class="field-label" for="edit-folder">Folder</label>
+        <select class="text-field" id="edit-folder"><option value="">No folder</option></select>
+        <label class="field-label" for="edit-cover">Cover photo</label>
+        <label class="file-picker" for="edit-cover">
+          <span class="upload-symbol" aria-hidden="true">✧</span>
+          <span id="edit-cover-name">Choose a photo</span>
+          <span class="file-browse">Browse</span>
+        </label>
+        <input class="visually-hidden" id="edit-cover" type="file" accept="image/*">
+        <div class="crop-editor" id="edit-crop-editor" hidden>
+          <svg class="heart-crop-preview" id="edit-crop-preview" viewBox="0 0 100 100" role="img" aria-label="Heart-shaped song cover crop">
+            <svg id="edit-crop-window" x="0" y="0" width="100" height="100" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <image id="edit-crop-image" x="0" y="0" width="100" height="100" preserveAspectRatio="none" clip-path="url(#heart-photo-clip)"/>
+            </svg>
+            <path class="heart-crop-outline" d="M50 92C41 85 8 63 8 37 8 18 20 8 35 9c7 0 12 4 15 11 3-7 8-11 15-11 15-1 27 9 27 28 0 26-33 48-42 55Z"/>
+          </svg>
+          <div class="crop-controls">
+            <label for="edit-crop-zoom">Zoom <input id="edit-crop-zoom" type="range" min="1" max="3" step=".05" value="1"></label>
+            <label for="edit-crop-x">Horizontal <input id="edit-crop-x" type="range" min="0" max="100" value="50"></label>
+            <label for="edit-crop-y">Vertical <input id="edit-crop-y" type="range" min="0" max="100" value="50"></label>
+          </div>
+        </div>
+        <label class="field-label" for="cover-scope">Apply this photo</label>
+        <select class="text-field" id="cover-scope">
+          <option value="song">This song only</option>
+          <option value="all">All songs (and future songs)</option>
+        </select>
+        <div class="edit-actions">
+          <button class="button button-glass" id="generate-qr" type="button">Generate song QR</button>
+          <button class="button button-primary" type="submit">Save changes</button>
+        </div>
+        <div class="qr-result" id="qr-result" hidden>
+          <div class="qr-image" id="qr-image"></div>
+          <p id="qr-message">Anyone with this QR can play this song.</p>
+          <button class="button button-glass" id="copy-qr-link" type="button">Copy song link</button>
+        </div>
+        <p class="form-error" id="edit-error" role="alert" hidden></p>
+      </form>
+    </dialog>
+    <dialog class="glass-dialog compact-dialog" id="record-dialog">
+      <form id="record-form" class="dialog-content">
+        <button class="dialog-close" type="button" data-close-dialog aria-label="Close">×</button>
+        <p class="eyebrow">CAPTURE A MELODY</p>
+        <h2>Record a song</h2>
+        <p class="dialog-description" id="record-status">Use your microphone to record a song. Your browser will ask for microphone permission.</p>
+        <label class="field-label" for="record-title">Song name</label>
+        <input class="text-field" id="record-title" maxlength="80" placeholder="Name your recording">
+        <label class="field-label" for="record-folder">Add to folder <span class="optional-label">optional</span></label>
+        <select class="text-field" id="record-folder"><option value="">No folder</option></select>
+        <audio class="record-preview" id="record-preview" controls hidden></audio>
+        <div class="record-actions">
+          <button class="button button-primary" id="start-recording" type="button">Start recording</button>
+          <button class="button button-glass" id="stop-recording" type="button" disabled>Stop</button>
+          <button class="button button-primary" id="save-recording" type="submit" disabled>Save recording</button>
+        </div>
+        <p class="form-error" id="record-error" role="alert" hidden></p>
+      </form>
+    </dialog>
+
+    <dialog class="glass-dialog compact-dialog" id="folder-dialog">
+      <form id="folder-form" class="dialog-content">
+        <button class="dialog-close" type="button" data-close-dialog aria-label="Close">×</button>
+        <p class="eyebrow">A LITTLE COLLECTION</p>
+        <h2>Create a folder</h2>
+        <p class="dialog-description">Give a group of songs a name. You can make up to six folders.</p>
+        <label class="field-label" for="folder-name">Folder name</label>
+        <input class="text-field" id="folder-name" name="name" maxlength="32" required placeholder="Songs for a rainy day">
+        <p class="form-error" id="folder-error" role="alert" hidden></p>
+        <button class="button button-primary dialog-submit" type="submit">Create folder <span aria-hidden="true">✧</span></button>
+      </form>
+    </dialog>
+    <dialog class="glass-dialog account-dialog" id="account-dialog">
+      <form id="account-form" class="dialog-content">
+        <button class="dialog-close" type="button" data-close-dialog aria-label="Close">×</button>
+        <p class="eyebrow">YOUR PRIVATE MUSIC CLOUD</p>
+        <h2>Sync your garden</h2>
+        <p class="dialog-description">Connect a Supabase project once, then sign in with the same account on your other devices. Existing songs in this browser are copied to your private cloud library after sign-in.</p>
+        <label class="field-label" for="supabase-url">Supabase project URL</label>
+        <input class="text-field" id="supabase-url" type="url" placeholder="https://your-project.supabase.co" autocomplete="url">
+        <label class="field-label" for="supabase-key">Publishable (anon) key</label>
+        <input class="text-field" id="supabase-key" type="text" placeholder="sb_publishable_..." autocomplete="off" spellcheck="false">
+        <button class="button button-glass account-save" id="save-cloud-config" type="button">Save project settings</button>
+        <div class="account-divider"><span>YOUR ACCOUNT</span></div>
+        <label class="field-label" for="account-email">Email</label>
+        <input class="text-field" id="account-email" type="email" autocomplete="email" placeholder="you@example.com">
+        <label class="field-label" for="account-password">Password</label>
+        <input class="text-field" id="account-password" type="password" autocomplete="current-password" placeholder="At least 8 characters">
+        <div class="account-actions">
+          <button class="button button-primary" id="sign-in-button" type="button">Sign in &amp; sync</button>
+          <button class="button button-glass" id="sign-up-button" type="button">Create account</button>
+        </div>
+        <button class="button button-glass sign-out-button" id="sign-out-button" type="button" hidden>Sign out</button>
+        <p class="account-message" id="account-message" role="status" aria-live="polite"></p>
+        <a class="setup-link" href="README.md#cloud-sync-setup" target="_blank" rel="noreferrer">How to set up Supabase cloud sync</a>
+      </form>
+    </dialog>
+    <section class="player-dock glass-panel" id="player-dock" aria-label="Music player" title="Drag the glass player anywhere; its controls still work" hidden>
+      <div class="player-clover" aria-hidden="true">
+        <svg viewBox="0 0 48 48">
+          <defs>
+            <linearGradient id="emeraldClover" x1="10" y1="5" x2="38" y2="43" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#eaffef"/>
+              <stop offset=".32" stop-color="#7dffad"/>
+              <stop offset=".68" stop-color="#19bf68"/>
+              <stop offset="1" stop-color="#087346"/>
+            </linearGradient>
+            <linearGradient id="emeraldFacet" x1="16" y1="9" x2="31" y2="25" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#fff" stop-opacity=".86"/>
+              <stop offset="1" stop-color="#b9ffd0" stop-opacity=".08"/>
+            </linearGradient>
+          </defs>
+          <g fill="url(#emeraldClover)" stroke="#e6ffed" stroke-width=".8" stroke-linejoin="round">
+            <path d="M24 25C20.5 21 14 15.5 14 10.5c0-5.1 6.8-7 10-1.5 3.2-5.5 10-3.6 10 1.5 0 5-6.5 10.5-10 14.5Z"/>
+            <path d="M24 25C20.5 21 14 15.5 14 10.5c0-5.1 6.8-7 10-1.5 3.2-5.5 10-3.6 10 1.5 0 5-6.5 10.5-10 14.5Z" transform="rotate(90 24 24)"/>
+            <path d="M24 25C20.5 21 14 15.5 14 10.5c0-5.1 6.8-7 10-1.5 3.2-5.5 10-3.6 10 1.5 0 5-6.5 10.5-10 14.5Z" transform="rotate(180 24 24)"/>
+            <path d="M24 25C20.5 21 14 15.5 14 10.5c0-5.1 6.8-7 10-1.5 3.2-5.5 10-3.6 10 1.5 0 5-6.5 10.5-10 14.5Z" transform="rotate(270 24 24)"/>
+          </g>
+          <path d="M24 7 20 19 24 24 28 19ZM41 24 29 20 24 24 29 28ZM24 41 28 29 24 24 20 29ZM7 24 19 28 24 24 19 20Z" fill="url(#emeraldFacet)" stroke="#effff4" stroke-opacity=".55" stroke-width=".55"/>
+          <path d="M24 24c0 8-4 14-10 19" fill="none" stroke="#8effb6" stroke-linecap="round" stroke-width="2"/>
+          <path d="m24 19 5 5-5 5-5-5Z" fill="#e6ffed" stroke="#fff" stroke-width=".7"/>
+        </svg>
+      </div>
+      <div class="player-disc" id="player-disc" aria-hidden="true">
+        <svg viewBox="0 0 48 48">
+          <circle cx="24" cy="24" r="22" fill="#21152f" stroke="rgba(246,220,255,.8)" stroke-width="1.2"/>
+          <circle cx="24" cy="24" r="18.5" fill="none" stroke="rgba(205,170,238,.42)" stroke-width=".8"/>
+          <circle cx="24" cy="24" r="15.5" fill="none" stroke="rgba(205,170,238,.33)" stroke-width=".8"/>
+          <circle cx="24" cy="24" r="12.5" fill="none" stroke="rgba(205,170,238,.27)" stroke-width=".8"/>
+          <circle cx="24" cy="24" r="8" fill="#9d416f" stroke="#ffbadb" stroke-width="1"/>
+          <path d="M24 20c-2-1.5-3-2.6-3-4 0-1.7 2-2.4 3-1 1-1.4 3-0.7 3 1 0 1.4-1 2.5-3 4Zm0 0c1.5-2 2.6-3 4-3 1.7 0 2.4 2 1 3 1.4 1 .7 3-1 3-1.4 0-2.5-1-4-3Zm0 0c2 1.5 3 2.6 3 4 0 1.7-2 2.4-3 1-1 1.4-3 .7-3-1 0-1.4 1-2.5 3-4Zm0 0c-1.5 2-2.6 3-4 3-1.7 0-2.4-2-1-3-1.4-1-.7-3 1-3 1.4 0 2.5 1 4 3Z" fill="#d9ffc9" stroke="#fff" stroke-width=".35"/>
+        </svg>
+        <span class="clover-particles"></span>
+      </div>
+      <div class="player-screen">
+        <div class="player-cover-frame" id="player-cover-frame" hidden>
+          <img class="player-cover" id="player-cover" alt="" hidden>
+        </div>
+        <div class="player-meta">
+          <strong id="player-title">Choose a song</strong>
+          <span id="player-caption">Your crystal-clear song player</span>
+        </div>
+        <video class="player-video" id="player-video" playsinline hidden></video>
+      </div>
+      <button class="play-heart player-play" id="player-play" type="button" aria-label="Play">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="dockHeartGradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb3df"/><stop offset=".48" stop-color="#ed315e"/><stop offset="1" stop-color="#a20e42"/></linearGradient></defs><path d="M16 27S3.5 19.3 3.5 10.8A6.3 6.3 0 0 1 16 9a6.3 6.3 0 0 1 12.5 1.8C28.5 19.3 16 27 16 27Z" fill="url(#dockHeartGradient)" stroke="rgba(255,239,252,.92)" stroke-width="1.25"/><path d="M7.2 11.4c.4-2 1.7-3 3.5-3.2" fill="none" stroke="rgba(255,255,255,.8)" stroke-width="1" stroke-linecap="round"/></svg>
+        <span class="play-icon"></span>
+      </button>
+      <span class="player-time" id="player-time">0:00</span>
+      <input id="player-seek" class="player-seek" type="range" min="0" max="100" value="0" aria-label="Seek song">
+      <span class="player-time" id="player-duration">0:00</span>
+      <button class="player-close" id="player-close" type="button" aria-label="Close player" title="Close player">×</button>
+    </section>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <svg class="svg-defs" aria-hidden="true" focusable="false">
+      <defs>
+        <clipPath id="heart-photo-clip" clipPathUnits="objectBoundingBox">
+          <path d="M.5 .92C.41 .85 .08 .63 .08 .37.08 .18.2 .08.35 .09.42 .09.47 .13.5 .2.53 .13.58 .09.65 .09.8 .08.92 .18.92 .37.92 .63.59 .85.5 .92Z"/>
+        </clipPath>
+      </defs>
+    </svg>
+  </body>
+</html>
